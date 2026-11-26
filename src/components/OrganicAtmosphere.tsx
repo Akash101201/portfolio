@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const SECTIONS = ["top", "about", "projects", "experience", "skills", "contact"] as const;
+const SECTIONS = ["top", "experience", "projects", "about", "skills", "contact"] as const;
 
 function prefersFinePointer() {
   return window.matchMedia("(hover: hover) and (pointer: fine)").matches;

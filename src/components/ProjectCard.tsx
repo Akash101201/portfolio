@@ -1,127 +1,70 @@
-import { ArrowUpRight, Lock, Mail } from "lucide-react";
-import { profile, type Project } from "@/data/resume";
+import { ArrowUpRight, ChevronDown, Lock } from "lucide-react";
+import { type Project } from "@/data/resume";
 import { GitHubIcon } from "./icons";
 import { RichText } from "./RichText";
 
-const starLabels = [
-  { key: "s", letter: "S", label: "Situation" },
-  { key: "t", letter: "T", label: "Task" },
-  { key: "a", letter: "A", label: "Action" },
-  { key: "r", letter: "R", label: "Result" },
-] as const;
-
-const badges = {
-  internal: {
-    text: "Internal @ Zebra",
-    className:
-      "border-[color-mix(in_oklab,var(--color-bloom)_45%,transparent)] bg-[color-mix(in_oklab,var(--color-bloom)_18%,var(--surface))] text-[var(--accent-warm)]",
-  },
-  "open-source": {
-    text: "Open source",
-    className:
-      "border-[color-mix(in_oklab,var(--color-sea)_45%,transparent)] bg-[color-mix(in_oklab,var(--color-tide)_22%,var(--surface))] text-[var(--accent)]",
-  },
-  "on-request": {
-    text: "Personal project",
-    className:
-      "border-[var(--border-soft)] bg-[color-mix(in_oklab,var(--color-petal)_20%,var(--surface))] text-[var(--text-muted)]",
-  },
-};
-
-const linkClass =
-  "btn-organic focus-organic inline-flex min-h-11 items-center gap-2 px-4 text-sm font-semibold";
+const linkClass = "btn-organic focus-organic inline-flex min-h-11 items-center gap-2 px-4 text-sm font-semibold";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const badge = badges[project.badge];
-
   return (
-    <article
-      className="group surface-pebble flex h-full flex-col p-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 sm:p-8"
-      style={{ borderRadius: "1.75rem 2.5rem 1.5rem 2.25rem" }}
-    >
-      <div className="flex flex-wrap items-center gap-2">
-        <span className={`chip-organic inline-flex items-center border px-2.5 py-0.5 text-xs font-semibold ${badge.className}`}>
-          {badge.text}
-        </span>
-      </div>
-
-      <h3 className="mt-4 font-display text-xl font-medium tracking-tight text-[var(--text)] sm:text-2xl">
+    <article className="flex h-full flex-col rounded-3xl border border-[var(--border-soft)] bg-[var(--surface)] p-6 sm:p-8">
+      <p className="text-xs font-semibold tracking-wide text-[var(--accent)]">
+        {project.badge === "internal" ? "Professional work · Zebra Technologies" : project.badge === "open-source" ? "Personal project · Open source" : "Personal project"}
+      </p>
+      <h3 className="mt-3 font-display text-2xl font-medium tracking-tight text-[var(--text)]">
         {project.title}
       </h3>
-
-      <dl className="mt-6 grid gap-4">
-        {starLabels.map(({ key, letter, label }) => (
-          <div key={key} className="flex gap-3">
-            <dt className="shrink-0">
-              <span
-                className={`grid size-7 place-items-center text-xs font-bold ${
-                  key === "r"
-                    ? "bg-[var(--accent)] text-white"
-                    : "bg-[color-mix(in_oklab,var(--color-tide)_25%,var(--surface))] text-[var(--text-muted)]"
-                }`}
-                style={{ borderRadius: "40% 60% 50% 50%" }}
-                aria-hidden="true"
-              >
-                {letter}
-              </span>
-              <span className="sr-only">{label}</span>
-            </dt>
-            <dd className="text-[0.95rem] leading-relaxed text-[var(--text-muted)]">
-              <RichText text={project.star[key]} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
-        {project.tech.map((t) => (
-          <li
-            key={t}
-            className="chip-organic bg-[color-mix(in_oklab,var(--color-tide)_18%,var(--surface))] px-2.5 py-1 text-xs font-medium text-[var(--accent)]"
-          >
-            {t}
+      <p className="mt-3 leading-relaxed text-[var(--text-muted)]">{project.summary}</p>
+      <p className="mt-5 border-l-2 border-[var(--accent)] pl-4 text-sm font-semibold leading-relaxed text-[var(--text)]">
+        {project.highlight}
+      </p>
+      <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+        {project.tech.slice(0, 5).map((tech) => (
+          <li key={tech} className="rounded-lg bg-[color-mix(in_oklab,var(--color-tide)_18%,var(--surface))] px-2.5 py-1 text-xs font-medium text-[var(--accent)]">
+            {tech}
           </li>
         ))}
       </ul>
-
+      <details className="group mt-6 border-t border-[var(--border-soft)] pt-4">
+        <summary className="focus-organic flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-sm font-semibold text-[var(--text)] [&::-webkit-details-marker]:hidden">
+          <span>Engineering details<span className="sr-only">: {project.title}</span></span>
+          <ChevronDown aria-hidden="true" className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+        </summary>
+        <dl className="mt-4 space-y-4 text-sm leading-relaxed text-[var(--text-muted)]">
+          {([
+            ["Problem", project.star.s],
+            ["Scope", project.star.t],
+            ["Implementation", project.star.a],
+            ["Delivered", project.star.r],
+          ] as const).map(([label, text]) => (
+            <div key={label}>
+              <dt className="font-semibold text-[var(--text)]">{label}</dt>
+              <dd className="mt-1"><RichText text={text} /></dd>
+            </div>
+          ))}
+          <div>
+            <dt className="font-semibold text-[var(--text)]">Full stack</dt>
+            <dd className="mt-1">{project.tech.join(" · ")}</dd>
+          </div>
+        </dl>
+      </details>
       <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
+        {project.demo && (
+          <a href={project.demo} target="_blank" rel="noopener noreferrer" className={`${linkClass} bg-[var(--accent)] text-white hover:opacity-90`}>
+            Try live demo<ArrowUpRight className="size-4" aria-hidden="true" />
+            <span className="sr-only"> for {project.title}</span>
+          </a>
+        )}
         {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${linkClass} bg-[var(--color-ink)] text-white hover:bg-[var(--accent)] dark:bg-[var(--text)] dark:text-[var(--color-deep)] dark:hover:bg-[var(--accent)]`}
-          >
-            <GitHubIcon className="size-4" />
-            View code
+          <a href={project.github} target="_blank" rel="noopener noreferrer" className={`${linkClass} border border-[var(--border-soft)] text-[var(--text)] hover:border-[var(--accent)]`}>
+            <GitHubIcon className="size-4" />View code
             <span className="sr-only"> for {project.title} on GitHub</span>
           </a>
         )}
-        {project.demo && (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${linkClass} border border-[var(--border-soft)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]`}
-          >
-            Live demo
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
-        )}
         {project.badge === "internal" && (
-          <p className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)]">
-            <Lock className="size-4 text-[var(--accent-warm)]" aria-hidden="true" />
-            Proprietary code
+          <p className="inline-flex min-h-11 items-center gap-2 text-xs text-[var(--text-muted)]">
+            <Lock className="size-4" aria-hidden="true" />Internal tool · Source is proprietary
           </p>
-        )}
-        {project.badge === "on-request" && (
-          <a
-            href={`mailto:${profile.email}?subject=${encodeURIComponent(`Code request: ${project.title}`)}`}
-            className={`${linkClass} border border-[var(--border-soft)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]`}
-          >
-            <Mail className="size-4" aria-hidden="true" />
-            Code available on request
-          </a>
         )}
       </div>
     </article>

@@ -1,6 +1,5 @@
 import { Download, FileText, Mail, MapPin } from "lucide-react";
 import { profile } from "@/data/resume";
-import { ContactForm } from "./ContactForm";
 import { CopyEmail } from "./CopyEmail";
 import { FluidBackdrop } from "./FluidBackdrop";
 import { GitHubIcon, LinkedInIcon } from "./icons";
@@ -26,7 +25,7 @@ export function Contact() {
               Let&apos;s talk about a role
             </h2>
             <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-[var(--text-muted)]">
-              Open to full-stack and front-end roles. Email me about a role — I usually reply within a day.
+              Exploring full-stack and front-end software engineering roles in Bengaluru. Get in touch about your team, the role, and what you’re building.
             </p>
 
             <div className="mt-10 flex w-full justify-center">
@@ -74,7 +73,6 @@ export function Contact() {
               </MagneticLink>
             </div>
 
-            <ContactForm />
 
             <p className="mt-10 inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)]">
               <MapPin className="size-4 text-[var(--accent)]" aria-hidden="true" />

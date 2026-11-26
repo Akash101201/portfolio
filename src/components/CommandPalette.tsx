@@ -89,7 +89,7 @@ export function CommandPalette() {
     {
       id: "nav-about",
       title: "About",
-      subtitle: "Bio, metrics & engineering background",
+      subtitle: "Background & interests",
       category: "Navigation",
       icon: <User className="size-4" />,
       perform: () => scrollTo("about"),

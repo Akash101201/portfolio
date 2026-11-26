@@ -47,8 +47,8 @@ export function Projects() {
           <SectionHeading
             id="projects-heading"
             eyebrow="Selected work"
-            title="Projects that moved the needle"
-            description="A featured case study first, then the rest of the work in Situation, Task, Action, and Result."
+            title="Selected engineering work"
+            description="Professional tools and personal projects. Explore the implementation, try the live app, or read the code."
           />
         </Reveal>
 
@@ -62,6 +62,7 @@ export function Projects() {
                 <button
                   key={cat.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`btn-organic focus-organic inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold transition-all ${
                     active
@@ -86,27 +87,21 @@ export function Projects() {
           </div>
         </Reveal>
 
-        {showFeatured && (
-          <div className="mb-8">
-            <FeaturedCaseStudy project={featured} />
-          </div>
-        )}
-
-        {filteredRest.length > 0 ? (
-          <ul className="grid gap-6 md:grid-cols-2">
-            {filteredRest.map((project, i) => (
-              <li key={project.title}>
-                <Reveal delay={(i % 2) * 90} className="h-full">
-                  <ProjectCard project={project} />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="rounded-3xl border border-[var(--border-soft)] p-12 text-center text-[var(--text-muted)]">
-            No projects found in this category.
-          </div>
-        )}
+        <p role="status" className="sr-only">
+          {filteredRest.length + (showFeatured ? 1 : 0)} projects shown
+        </p>
+        <ul className="grid gap-6 md:grid-cols-2">
+          {showFeatured && (
+            <li><FeaturedCaseStudy project={featured} /></li>
+          )}
+          {filteredRest.map((project, i) => (
+            <li key={project.title}>
+              <Reveal delay={(i % 2) * 60} className="h-full">
+                <ProjectCard project={project} />
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

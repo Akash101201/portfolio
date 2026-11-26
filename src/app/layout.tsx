@@ -3,7 +3,6 @@ import { Figtree, Fraunces } from "next/font/google";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { OrganicAtmosphere } from "@/components/OrganicAtmosphere";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { profile } from "@/data/resume";
 import "./globals.css";
@@ -87,7 +86,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <OrganicAtmosphere />
           <CommandPalette />
           <Navbar />
           <main id="main" className="flex-1">

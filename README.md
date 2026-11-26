@@ -14,6 +14,8 @@ npm run build   # production build
 
 All text, links, projects, experience, and skills live in `src/data/resume.ts`.
 
+- Project cards use `summary` and `highlight` for the overview, with the full `star` narrative inside expandable engineering details. Keep scope and results specific; add performance figures only with measurement context.
+- The homepage leads with professional experience, followed by projects, background, skills, and direct contact links.
 - Replace the resume: overwrite `public/Akash_Shankar_Resume.pdf`.
 - Add a profile photo: put it at `public/avatar.jpg` and set `avatar: "/avatar.jpg"` in `src/data/resume.ts`.
 - Change the live URL: update `siteUrl` in `src/data/resume.ts` (used for SEO tags, sitemap, and robots).

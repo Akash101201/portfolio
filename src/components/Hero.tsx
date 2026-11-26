@@ -1,20 +1,19 @@
 import { ArrowRight, FileText, MapPin } from "lucide-react";
 import Image from "next/image";
 import { profile } from "@/data/resume";
-import { CapabilityCycle } from "./CapabilityCycle";
 import { FluidBackdrop } from "./FluidBackdrop";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { MagneticLink } from "./Magnetic";
 
 function Portrait() {
   return (
-    <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+    <div className="relative mx-auto w-full max-w-[15rem] sm:max-w-xs lg:max-w-sm">
       <div
         aria-hidden="true"
-        className="organic-blob absolute inset-[-8%] bg-[radial-gradient(circle_at_40%_35%,var(--wash-a),var(--wash-b)_55%,transparent_72%)] blur-xl"
+        className="absolute inset-[-8%] bg-[radial-gradient(circle_at_40%_35%,var(--wash-a),var(--wash-b)_55%,transparent_72%)] blur-xl"
       />
       <div
-        className="relative aspect-[4/5] overflow-hidden float-soft"
+        className="relative aspect-[4/5] overflow-hidden"
         style={{ borderRadius: "58% 42% 48% 52% / 42% 48% 52% 58%" }}
       >
         {profile.avatar ? (
@@ -49,12 +48,12 @@ export function Hero() {
     <section
       id="top"
       aria-label="Introduction"
-      className="relative min-h-[min(100svh,56rem)] overflow-hidden"
+      className="relative overflow-hidden"
     >
       <FluidBackdrop variant="hero" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-28 lg:pt-20">
-        <div className="order-2 text-center lg:order-1 lg:text-left">
+        <div className="text-center lg:text-left">
           {profile.openToWork && (
             <p className="chip-organic glass inline-flex items-center gap-2 border border-[var(--border-soft)] px-4 py-1.5 text-sm font-medium text-[var(--accent)]">
               <span className="relative flex size-2">
@@ -80,14 +79,19 @@ export function Hero() {
             {profile.headline}
           </p>
 
-          <CapabilityCycle />
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[var(--text-muted)] lg:mx-0">
+            {profile.tagline}
+          </p>
+          <p className="mt-5 text-sm font-medium text-[var(--accent)]">
+            React · Angular · TypeScript · Node.js · LLM tooling
+          </p>
 
           <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
             <MagneticLink
-              href="#projects"
+              href="#experience"
               className="btn-organic focus-organic group inline-flex min-h-12 items-center justify-center gap-2 bg-[var(--accent)] px-7 py-3 text-base font-semibold text-white"
             >
-              View my work
+              See my experience
               <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
             </MagneticLink>
             <MagneticLink
@@ -130,7 +134,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="order-1 lg:order-2">
+        <div className="w-full">
           <Portrait />
         </div>
       </div>

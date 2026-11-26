@@ -1,5 +1,5 @@
 import { Bot, Braces, Cloud, Database, Monitor, Server, TestTube, type LucideIcon } from "lucide-react";
-import { skillGroups, spokenLanguages } from "@/data/resume";
+import { skillGroups } from "@/data/resume";
 import { FluidBackdrop } from "./FluidBackdrop";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -38,8 +38,8 @@ export function Skills() {
           <SectionHeading
             id="skills-heading"
             eyebrow="Toolkit"
-            title="Skills shaped like river stones"
-            description="Languages, frameworks, and practices I reach for when building full-stack and AI-powered products."
+            title="Technical skills"
+            description="The core technologies behind my production work and selected projects."
           />
         </Reveal>
 
@@ -74,12 +74,7 @@ export function Skills() {
           })}
         </ul>
 
-        <Reveal>
-          <p className="mt-10 text-sm text-[var(--text-muted)]">
-            <span className="font-semibold text-[var(--text)]">Spoken languages:</span>{" "}
-            {spokenLanguages.join(" · ")}
-          </p>
-        </Reveal>
+
       </div>
     </section>
   );
