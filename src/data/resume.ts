@@ -11,15 +11,15 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/akash-shankar-450290212",
   resume: "/Akash_Shankar_Resume.pdf",
   avatar: "/avatar.jpg",
-  siteUrl: "https://akash-shankar.vercel.app",
+  siteUrl: "https://portfolio-green-chi-29.vercel.app",
   openToWork: true,
   heroTitle: "Full-Stack & AI Engineer",
   headline: "From pixel-perfect UIs to scalable APIs to LLM-powered tools, I build the whole stack.",
   tagline:
     "Software Engineer at Zebra Technologies, shipping React, Angular, Node.js, and GraphQL products alongside internal LLM tools built with LangChain and RAG.",
   capabilities: {
-    fullStack: ["React", "Angular", "Node.js", "GraphQL", "MongoDB / SQL"],
-    ai: ["LLMs", "LangChain", "RAG", "Agents"],
+    fullStack: ["React / Next.js", "Angular", "Node.js", "WebRTC", "GraphQL", "MongoDB / SQL"],
+    ai: ["LLMs", "LangChain", "RAG", "On-Device AI", "Agents"],
   },
   seoDescription:
     "Akash Shankar is a Full-Stack & AI Engineer in Bengaluru building React and Angular front-ends, Node.js and GraphQL services, and LLM tools with LangChain and RAG.",
@@ -93,7 +93,15 @@ export const ai = {
       context: "React and Angular generation — measured result is in the case study",
     },
   ],
-  stack: ["LLMs", "LangChain", "LlamaIndex", "RAG", "Agentic workflows", "Prompt Engineering"],
+  stack: [
+    "LLMs",
+    "LangChain",
+    "LlamaIndex",
+    "Apple Foundation Models",
+    "RAG",
+    "Agentic workflows",
+    "Prompt Engineering",
+  ],
 };
 
 export type ProjectCategory = "all" | "ai" | "fullstack" | "systems";
@@ -131,6 +139,43 @@ export const projects: Project[] = [
     tech: ["React", "Angular", "TypeScript", "LLMs", "Figma"],
   },
   {
+    title: "RiderLink — P2P Group Intercom & Pack Radar PWA",
+    category: "fullstack",
+    badge: "open-source",
+    star: {
+      s: "Dedicated Bluetooth motorcycle intercoms are expensive and proprietary, leaving casual riding groups without hands-free voice or live pack awareness on highways.",
+      t: "Build a zero-cost, serverless peer-to-peer intercom and live radar PWA that works with any phone and helmet headset for up to **6 riders**.",
+      a: "Engineered a full-mesh WebRTC voice & DataChannel engine (DTLS-SRTP + SCTP) with a custom **185 Hz** Web Audio wind/exhaust filter, tuned **32 kbps** Opus FEC/DTX, Firebase signaling, Cloudflare TURN traversal, and Leaflet pack radar.",
+      r: "Shipped an installable PWA with **100% P2P encrypted** voice, glove-friendly TTS road alerts, OLED Stealth HUD, GPX ride export, and automated Vitest + **6-rider Playwright E2E** suites.",
+    },
+    tech: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "WebRTC",
+      "Web Audio API",
+      "Firebase",
+      "Cloudflare TURN",
+      "Leaflet",
+      "Playwright",
+    ],
+    github: "https://github.com/Akash101201/Rider-Link",
+    demo: "https://rider-link.vercel.app",
+  },
+  {
+    title: "NutriLift India — On-Device AI Fitness & Nutrition iOS App",
+    category: "ai",
+    badge: "open-source",
+    star: {
+      s: "Most fitness apps struggle with Indian home-cooked meals, lock macro tracking behind paywalls, or upload private meal photos and health logs to cloud servers.",
+      t: "Create an offline-first, privacy-preserving iOS nutrition and strength tracker tailored to Indian diets with **zero cloud uploads** or accounts.",
+      a: "Built a native SwiftUI + SwiftData MVVM app integrating on-device **Apple Foundation Models** for multimodal meal-photo macro estimation and fact-grounded coaching, backed by **1,023** INDB/IFCT Indian foods and **908** exercises.",
+      r: "Delivered end-to-end Indian food logging, barcode scanning, adaptive BMR/TDEE targets, RPE workout tracking, Siri App Intents, and **15 XCTest** unit test suites running **100% on-device**.",
+    },
+    tech: ["Swift", "SwiftUI", "SwiftData", "Apple Foundation Models", "HealthKit", "App Intents", "XCTest"],
+    github: "https://github.com/Akash101201/nutrilift-india",
+  },
+  {
     title: "Agentic VS Code Defect-Resolution Extension",
     category: "ai",
     badge: "internal",
@@ -157,29 +202,18 @@ export const projects: Project[] = [
       "https://github.com/Akash101201/UE20CS351-Cloud-Computing-Project-2-Microservice-communication-with-RabbitMQ",
   },
   {
-    title: "3D Environment Generation from 2D Floor Plans",
+    title: "Interactive Developer Portfolio & Case-Study Platform",
     category: "fullstack",
     badge: "open-source",
     star: {
-      s: "2D floor plans are hard for most people to picture as real, livable spaces.",
-      t: "Let users explore and restyle their floor plan in 3D, in the browser.",
-      a: "Built an interactive web app that converts a 2D floor plan into a mutable 3D model and applies architectural styles on demand.",
-      r: "From one 2D plan, the browser builds a 3D model you can edit and restyle with architectural styles on demand.",
+      s: "Static resumes flatten complex engineering trade-offs and can't demonstrate interactive UI craft or live system workflows.",
+      t: "Design and engineer a fast, accessible personal site that pairs recruiter-scannable STAR case studies with interactive product showcases.",
+      a: "Built a statically pre-rendered Next.js App Router site in TypeScript and Tailwind CSS v4 with an interactive Figma-to-Code simulator, **Cmd+K** command palette, fluid motion, dynamic OG images, and JSON-LD schema.",
+      r: "Shipped with **zero runtime layout shift**, full keyboard/screen-reader accessibility, light/dark themes, and automated Vercel CI/CD deployments.",
     },
-    tech: ["JavaScript", "3D Rendering", "Web UI"],
-    github: "https://github.com/Akash101201/RoomGPT",
-  },
-  {
-    title: "Yet Another Kafka",
-    category: "systems",
-    badge: "on-request",
-    star: {
-      s: "Wanted to understand how distributed streaming platforms like Kafka work under the hood.",
-      t: "Re-implement Kafka's core publish/subscribe streaming from scratch.",
-      a: "Implemented the publish/subscribe core in Python using raw socket programming.",
-      r: "A from-scratch Python pub/sub core over raw sockets, running **multiple concurrent producers and consumers**.",
-    },
-    tech: ["Python", "Socket Programming", "Distributed Systems"],
+    tech: ["Next.js", "React 19", "TypeScript", "Tailwind CSS v4", "Vercel"],
+    github: "https://github.com/Akash101201/portfolio",
+    demo: "https://portfolio-green-chi-29.vercel.app",
   },
 ];
 
@@ -230,46 +264,65 @@ export const education = [
 ];
 
 export const certifications = [
-  "Flutter and Dart for App Development (Udemy)",
-  "SwiftUI Masterclass: iOS Development (Udemy)",
   "Java Programming (NPTEL)",
+  "SwiftUI Masterclass: iOS Development (Udemy)",
+  "Flutter and Dart for App Development (Udemy)",
+  "Blockchain A-Z: Build Your First Blockchain (Udemy)",
 ];
 
 export const skillGroups = [
   {
     icon: "braces",
     title: "Languages",
-    skills: ["JavaScript", "TypeScript", "Python", "Java", "SQL", "HTML5", "CSS3", "SCSS/Sass"],
+    skills: ["TypeScript", "JavaScript", "Python", "Swift", "Java", "SQL", "HTML5", "CSS3", "SCSS/Sass"],
   },
   {
     icon: "monitor",
-    title: "Front-End",
-    skills: ["React", "Angular", "Responsive Design", "Web Performance", "Cross-Browser", "Figma"],
+    title: "Front-End & Mobile",
+    skills: ["React", "Next.js", "Angular", "Tailwind CSS", "SwiftUI", "PWA", "Responsive Design", "Web Performance", "Figma"],
   },
   {
     icon: "server",
-    title: "Backend & Architecture",
-    skills: ["Node.js", "REST APIs", "GraphQL", "Microservices", "RabbitMQ", "Event-driven Messaging", "Design Patterns", "Socket Programming"],
+    title: "Backend, Real-Time & APIs",
+    skills: [
+      "Node.js",
+      "REST APIs",
+      "GraphQL",
+      "WebRTC (P2P)",
+      "Web Audio API",
+      "Microservices",
+      "RabbitMQ",
+      "Event-driven Messaging",
+      "Socket Programming",
+    ],
   },
   {
     icon: "database",
-    title: "Databases",
-    skills: ["MongoDB", "MySQL", "SQL / Relational", "Google BigQuery", "Data Modeling"],
+    title: "Databases & Storage",
+    skills: ["MongoDB", "MySQL", "SQL / Relational", "Firebase Realtime DB", "SwiftData", "Google BigQuery", "Data Modeling"],
   },
   {
     icon: "cloud",
     title: "Cloud & DevOps",
-    skills: ["Google Cloud Platform", "Docker", "Git", "CI/CD", "Agile/Scrum", "JIRA"],
+    skills: ["Google Cloud Platform", "Vercel", "Cloudflare TURN", "Docker", "Git", "CI/CD", "Agile/Scrum", "JIRA"],
   },
   {
     icon: "test",
     title: "Testing & Quality",
-    skills: ["Jest", "Unit & Integration Testing", "QA", "Debugging", "Code Reviews"],
+    skills: ["Jest", "Vitest", "Playwright (E2E)", "XCTest", "Unit & Integration Testing", "QA", "Debugging", "Code Reviews"],
   },
   {
     icon: "bot",
     title: "AI / LLM",
-    skills: ["LLMs", "LangChain", "LlamaIndex", "RAG", "Prompt Engineering"],
+    skills: [
+      "LLMs",
+      "LangChain",
+      "LlamaIndex",
+      "Apple Foundation Models",
+      "RAG",
+      "Agentic Workflows",
+      "Prompt Engineering",
+    ],
   },
 ];
 
